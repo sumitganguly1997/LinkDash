@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LinkDash · Interactive demo</title><link rel="stylesheet" href="site.css">
+<style>.demo{color:#5144cd;background:#eeecff;padding:5px 10px;border-radius:30px;font-size:12px}article button{border:1px solid #dcd8ff;border-radius:8px;padding:9px}article button:hover{background:#eeecff}article button:disabled{color:gray}section{margin-bottom:12px}#msg{color:#5144cd}article div{overflow:hidden}article p{overflow:hidden;text-overflow:ellipsis}article span{font-weight:bold}small{font-size:12px}@media(max-width:600px){article{flex-wrap:wrap}article div{flex-basis:100%}header{gap:5px}}</style>
+<main><header><strong>LinkDash<span>.</span></strong><span class="demo">Interactive demo</span></header>
+<header><h1>Link activity</h1><button id="reset">Reset demo</button></header>
+<div class="grid"><section><h2>All-time clicks</h2><b id="total"></b><p id="count"></p></section>
+<section><header><h2>Clicks by day</h2><small>Last 7 days · UTC</small></header><div class="chart" id="chart"></div></section></div>
+<form id="create" class="create"><label>Destination URL<input id="dest" type="url" required placeholder="https://example.com"></label>
+<label>Alias (optional)<input id="alias" placeholder="portfolio" maxlength="32"></label>
+<label>Expiry (UTC, optional)<input id="expiry" type="datetime-local"></label>
+<button class="primary">Shorten</button></form>
+<p role="status" id="msg">Try a simulated click to update the chart. Links stay in this tab and reset on reload.</p>
+<section><h2>Your links</h2><div id="rows"></div></section>
+<small>Browser preview with sample data. Public redirects and server storage are disabled.</small></main>
+<script src="demo.js"></script></html>

@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/Web/">
+    <Project Path="Web/LinkDash.csproj" />
+  </Folder>
+  <Project Path="Checks/Checks.csproj" />
+</Solution>

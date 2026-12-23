@@ -1,0 +1,56 @@
+@page
+@model DashboardPage
+@{
+    // Scale the tallest bar to 100 pixels. Avoid dividing by zero on a new database.
+    var peak = Math.Max(1, Model.Data.Days.Max(day => day.Count));
+}
+<header><strong>LinkDash<span>.</span></strong>
+<form method="post" asp-page-handler="Logout"><button>Sign out</button></form></header>
+<header><h1>Link activity</h1><a href="/">↻ Refresh</a></header>
+<div class="grid">
+<section><h2>All-time clicks</h2>
+<b>@Model.Data.Links.Sum(link => link.Clicks)</b>
+<p>@Model.Data.Links.Count @(Model.Data.Links.Count == 1 ? "link" : "links") created</p></section>
+<section><header><h2>Clicks by day</h2><small>Last 7 days · UTC</small></header>
+<div class="chart">
+@foreach(var day in Model.Data.Days)
+{
+    <div>@day.Count<i style="height:@(Math.Max(2,100*day.Count/peak))px"></i>@day.Date.Substring(5)</div>
+}
+</div></section>
+</div>
+<form method="post" class="create">
+<label>Destination URL<input asp-for="Destination" type="url" placeholder="https://example.com" required></label>
+<label>Alias (optional)<input asp-for="Alias" placeholder="portfolio"></label>
+<label>Expiry (UTC, optional)<input asp-for="Expiry" type="datetime-local"></label>
+<button class="primary">Shorten</button>
+</form>
+<div asp-validation-summary="All"></div>
+@if(Model.Notice != null){<p role="status">@Model.Notice</p>}
+<section><h2>Your links</h2>
+@if(Model.Data.Links.Count == 0){<p>Create a link above to start tracking clicks.</p>}
+@foreach(var link in Model.Data.Links)
+{
+    <article>
+        <div><a href="/r/@link.Code" target="_blank" rel="noreferrer">/r/@link.Code ↗</a>
+        <p title="@link.Url">@link.Url</p>
+        @if(link.Expires is DateTime expiry){
+            <small>@(expiry <= DateTime.UtcNow ? "Expired" : "Expires") @expiry.ToString("dd MMM yyyy HH:mm") UTC</small>
+        }</div>
+        <strong>@link.Clicks @(link.Clicks == 1 ? "click" : "clicks")</strong>
+        <button onclick="copyLink(this)">Copy</button>
+    </article>
+}
+</section>
+<script>
+// Clipboard access is the only behavior that needs browser JavaScript.
+async function copyLink(button) {
+    const link = button.closest('article').querySelector('a');
+    try {
+        await navigator.clipboard.writeText(link.href);
+        button.textContent = 'Copied';
+    } catch {
+        window.prompt('Copy this URL', link.href);
+    }
+}
+</script>

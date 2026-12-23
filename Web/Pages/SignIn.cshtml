@@ -1,0 +1,9 @@
+@page
+@model LoginPage
+<form method="post" class="login">
+<h1>LinkDash<span>.</span></h1>
+<p>Use the owner password from the terminal where you started the app.</p>
+<label>Owner password<input type="password" name="password" required autocomplete="current-password"></label>
+<div asp-validation-summary="All"></div>
+<button class="primary">Sign in</button>
+</form>
